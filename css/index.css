@@ -1,0 +1,515 @@
+/* ===== Стили главной страницы ===== */
+
+/* ----- Шапка ----- */
+
+
+/* ----- Главный экран ----- */
+
+.hero {
+    padding: 80px 0 90px;
+    color: #fff;
+    background: linear-gradient(135deg, var(--color-dark) 0%, var(--color-primary) 100%);
+}
+
+.hero__inner {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    align-items: center;
+    gap: 50px;
+}
+
+.hero__title {
+    margin-bottom: 20px;
+    font-size: 48px;
+    line-height: 1.15;
+}
+
+.hero__text {
+    max-width: 540px;
+    margin-bottom: 32px;
+    font-size: 18px;
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+.hero .btn:not(.btn--ghost) {
+    background: var(--color-accent);
+    border-color: var(--color-accent);
+}
+
+.hero .btn:not(.btn--ghost):hover {
+    background: var(--color-accent-hover);
+    border-color: var(--color-accent-hover);
+}
+
+/* Нарисованный дом из CSS вместо фотографии */
+.hero__visual {
+    display: flex;
+    justify-content: center;
+}
+
+.building {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    width: 100%;
+    max-width: 320px;
+    padding: 28px 24px 0;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0.06));
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-bottom: 0;
+    border-radius: 16px 16px 0 0;
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.25);
+}
+
+.building span {
+    height: 44px;
+    background: rgba(255, 255, 255, 0.85);
+    border-radius: 4px;
+}
+
+.building span:nth-child(3n) {
+    background: rgba(242, 177, 114, 0.9);
+}
+
+.building span:nth-child(5n) {
+    background: rgba(255, 255, 255, 0.35);
+}
+
+.building::after {
+    content: "";
+    grid-column: 1 / -1;
+    height: 56px;
+    margin: 8px -24px 0;
+    background: rgba(0, 0, 0, 0.25);
+}
+
+/* ----- Цифры ----- */
+
+.facts {
+    background: #fff;
+    border-bottom: 1px solid var(--color-line);
+}
+
+.facts__grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+}
+
+.fact {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 28px 20px;
+    text-align: center;
+    border-right: 1px solid var(--color-line);
+}
+
+.fact:last-child {
+    border-right: 0;
+}
+
+.fact strong {
+    font-size: 28px;
+    color: var(--color-primary);
+}
+
+.fact span {
+    font-size: 14px;
+    color: var(--color-muted);
+}
+
+/* ----- Общие секции ----- */
+
+.section {
+    padding: 90px 0;
+}
+
+.section--alt {
+    background: var(--color-bg-alt);
+}
+
+.section--dark {
+    color: rgba(255, 255, 255, 0.85);
+    background: linear-gradient(135deg, var(--color-dark) 0%, var(--color-dark-2) 100%);
+}
+
+/* ----- О комплексе ----- */
+
+.about {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    align-items: start;
+    gap: 50px;
+}
+
+.about__text p + p {
+    margin-top: 16px;
+}
+
+.about__text p {
+    color: var(--color-muted);
+    font-size: 17px;
+}
+
+.about__card {
+    padding: 32px;
+    background: var(--color-bg-alt);
+    border-radius: var(--radius);
+}
+
+.about__card h3 {
+    margin-bottom: 18px;
+    font-size: 20px;
+    color: var(--color-dark);
+}
+
+.check-list li {
+    position: relative;
+    padding: 8px 0 8px 32px;
+}
+
+.check-list li::before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    top: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #fff;
+    background: var(--color-accent);
+    border-radius: 50%;
+}
+
+/* ----- Карточки квартир ----- */
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+}
+
+.card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: #fff;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-hover);
+}
+
+.card--hit {
+    outline: 2px solid var(--color-accent);
+}
+
+.card__badge {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    z-index: 2;
+    padding: 4px 12px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #fff;
+    background: var(--color-accent);
+    border-radius: 20px;
+}
+
+/* Схематичная планировка из CSS вместо изображения */
+.card__plan {
+    position: relative;
+    height: 170px;
+    background:
+        linear-gradient(var(--color-line) 1px, transparent 1px) 0 0 / 100% 20px,
+        linear-gradient(90deg, var(--color-line) 1px, transparent 1px) 0 0 / 20px 100%,
+        #f9fafc;
+}
+
+.card__plan::before,
+.card__plan::after {
+    content: "";
+    position: absolute;
+    border: 3px solid var(--color-primary);
+    border-radius: 4px;
+    background: rgba(31, 79, 143, 0.08);
+}
+
+/* 1 комната */
+.card__plan--1::before { inset: 28px 36px 28px 36px; }
+.card__plan--1::after  { width: 50px; height: 40px; right: 36px; bottom: 28px; background: rgba(217, 130, 43, 0.3); border-color: var(--color-accent); }
+
+/* 2 комнаты */
+.card__plan--2::before { inset: 24px 110px 24px 28px; }
+.card__plan--2::after  { inset: 24px 28px 70px 150px; }
+
+/* 3 комнаты */
+.card__plan--3::before { inset: 20px 150px 20px 24px; }
+.card__plan--3::after  { inset: 20px 24px 20px 120px; box-shadow: -60px 0 0 -3px rgba(31, 79, 143, 0.08); }
+
+/* 4 комнаты */
+.card__plan--4::before { inset: 20px 130px 20px 20px; box-shadow: 0 0 0 0 transparent; }
+.card__plan--4::after  { inset: 20px 20px 20px 130px; box-shadow: -55px 0 0 -3px rgba(217, 130, 43, 0.25); border-color: var(--color-accent); }
+
+.card__body {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 24px;
+}
+
+.card__title {
+    margin-bottom: 14px;
+    font-size: 22px;
+    color: var(--color-dark);
+}
+
+.card__params {
+    margin-bottom: 18px;
+}
+
+.card__params li {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+    font-size: 15px;
+    border-bottom: 1px dashed var(--color-line);
+}
+
+.card__params span {
+    color: var(--color-muted);
+}
+
+.card__params b {
+    color: var(--color-dark);
+}
+
+.card__price {
+    margin-top: auto;
+    margin-bottom: 16px;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--color-primary);
+}
+
+/* ----- Преимущества ----- */
+
+.features {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-top: 40px;
+}
+
+.feature {
+    padding: 30px;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius);
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.feature:hover {
+    border-color: transparent;
+    box-shadow: var(--shadow);
+}
+
+.feature__icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    margin-bottom: 18px;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--color-primary);
+    background: rgba(31, 79, 143, 0.1);
+    border-radius: 12px;
+}
+
+.feature h3 {
+    margin-bottom: 8px;
+    font-size: 20px;
+    color: var(--color-dark);
+}
+
+.feature p {
+    color: var(--color-muted);
+}
+
+/* ----- Заявка ----- */
+
+.request {
+    display: grid;
+    grid-template-columns: 1fr 0.9fr;
+    align-items: center;
+    gap: 60px;
+}
+
+.request__text p {
+    max-width: 480px;
+    font-size: 18px;
+}
+
+.request .form {
+    padding: 36px;
+    background: #fff;
+    border-radius: var(--radius);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+}
+
+/* ----- Подвал ----- */
+
+.footer {
+    padding: 60px 0 0;
+    color: rgba(255, 255, 255, 0.75);
+    background: #0d1829;
+}
+
+.footer__grid {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr 1fr 1fr;
+    gap: 40px;
+    padding-bottom: 40px;
+}
+
+.footer__about {
+    margin-top: 16px;
+    max-width: 280px;
+    font-size: 15px;
+}
+
+.footer h4 {
+    margin-bottom: 14px;
+    font-size: 16px;
+    color: #fff;
+}
+
+.footer p {
+    margin-bottom: 6px;
+    font-size: 15px;
+}
+
+.footer a:hover {
+    color: var(--color-accent);
+}
+
+.footer__bottom {
+    padding-top: 20px;
+    padding-bottom: 24px;
+    font-size: 13px;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+/* ===== Адаптив ===== */
+
+@media (max-width: 1024px) {
+    .cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .features {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .footer__grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 860px) {
+    .nav {
+        display: none;
+    }
+
+    .hero {
+        padding: 56px 0 64px;
+    }
+
+    .hero__inner,
+    .about,
+    .request {
+        grid-template-columns: 1fr;
+        gap: 36px;
+    }
+
+    .hero__title {
+        font-size: 36px;
+    }
+
+    .hero__visual {
+        order: -1;
+    }
+
+    .building {
+        max-width: 240px;
+    }
+
+    .facts__grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .fact:nth-child(2) {
+        border-right: 0;
+    }
+
+    .fact:nth-child(-n+2) {
+        border-bottom: 1px solid var(--color-line);
+    }
+
+    .section {
+        padding: 64px 0;
+    }
+
+    .section__title {
+        font-size: 28px;
+    }
+}
+
+@media (max-width: 560px) {
+    .header__inner {
+        height: 62px;
+    }
+
+    .logo {
+        font-size: 18px;
+    }
+
+    .hero__title {
+        font-size: 30px;
+    }
+
+    .hero__text {
+        font-size: 16px;
+    }
+
+    .hero__actions .btn {
+        width: 100%;
+    }
+
+    .cards,
+    .features,
+    .footer__grid {
+        grid-template-columns: 1fr;
+    }
+
+    .request .form {
+        padding: 24px 20px;
+    }
+}

@@ -1,0 +1,433 @@
+/* ===== Core: переменные, сброс, общие компоненты ===== */
+
+:root {
+    --color-bg: #ffffff;
+    --color-bg-alt: #f4f6f9;
+    --color-dark: #14233b;
+    --color-dark-2: #1d3252;
+    --color-text: #25324a;
+    --color-muted: #6b768a;
+    --color-line: #e1e6ee;
+    --color-accent: #d9822b;
+    --color-accent-hover: #bf6f1f;
+    --color-primary: #1f4f8f;
+    --color-primary-hover: #173f74;
+
+    --radius: 14px;
+    --radius-small: 8px;
+    --shadow: 0 10px 30px rgba(20, 35, 59, 0.08);
+    --shadow-hover: 0 16px 40px rgba(20, 35, 59, 0.16);
+
+    --font: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    --container: 1180px;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 80px;
+}
+
+body {
+    margin: 0;
+    font-family: var(--font);
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--color-text);
+    background: var(--color-bg);
+    -webkit-font-smoothing: antialiased;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+h1, h2, h3, h4, p {
+    margin: 0;
+}
+
+.container {
+    width: 100%;
+    max-width: var(--container);
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* ===== Кнопки ===== */
+
+.btn {
+    display: inline-block;
+    padding: 14px 28px;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 600;
+    text-align: center;
+    color: #fff;
+    background: var(--color-primary);
+    border: 2px solid var(--color-primary);
+    border-radius: var(--radius-small);
+    cursor: pointer;
+    transition: background 0.2s, border-color 0.2s, color 0.2s, transform 0.2s;
+}
+
+.btn:hover {
+    background: var(--color-primary-hover);
+    border-color: var(--color-primary-hover);
+    transform: translateY(-1px);
+}
+
+.btn--small {
+    padding: 10px 20px;
+    font-size: 15px;
+}
+
+.btn--block {
+    display: block;
+    width: 100%;
+}
+
+.btn--ghost {
+    color: #fff;
+    background: transparent;
+    border-color: rgba(255, 255, 255, 0.6);
+}
+
+.btn--ghost:hover {
+    color: var(--color-dark);
+    background: #fff;
+    border-color: #fff;
+}
+
+.btn--accent {
+    background: var(--color-accent);
+    border-color: var(--color-accent);
+}
+
+.btn--accent:hover {
+    background: var(--color-accent-hover);
+    border-color: var(--color-accent-hover);
+}
+
+/* ===== Типографика секций ===== */
+
+.eyebrow {
+    margin-bottom: 12px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-accent);
+}
+
+.eyebrow--light {
+    color: #f2b172;
+}
+
+.section__title {
+    margin-bottom: 16px;
+    font-size: 36px;
+    line-height: 1.2;
+    color: var(--color-dark);
+}
+
+.section__title--light {
+    color: #fff;
+}
+
+.section__lead {
+    margin-bottom: 40px;
+    font-size: 18px;
+    color: var(--color-muted);
+}
+
+/* ===== Tabs / tab slider (общий компонент) =====
+   Только внешний вид. Переключение вкладок делается через JS:
+   - у активной кнопки класс  .tabs__btn--active
+   - у активной панели класс  .tabs__panel--active
+   - (необязательно) бегунок .tabs__indicator двигается через
+     CSS-переменные --tab-x и --tab-width, их задаёт скрипт на .tabs__nav
+*/
+
+.tabs__nav {
+    position: relative;
+    display: inline-flex;
+    gap: 4px;
+    max-width: 100%;
+    margin-bottom: 32px;
+    padding: 6px;
+    overflow-x: auto;
+    background: var(--color-bg-alt);
+    border-radius: 12px;
+    scrollbar-width: none;
+}
+
+.tabs__nav::-webkit-scrollbar {
+    display: none;
+}
+
+/* Бегунок под активной кнопкой (двигается скриптом) */
+.tabs__indicator {
+    position: absolute;
+    top: 6px;
+    bottom: 6px;
+    left: 0;
+    z-index: 0;
+    width: var(--tab-width, 0);
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(20, 35, 59, 0.12);
+    transform: translateX(var(--tab-x, 0));
+    transition: transform 0.3s ease, width 0.3s ease;
+    pointer-events: none;
+}
+
+.tabs__btn {
+    position: relative;
+    z-index: 1;
+    flex-shrink: 0;
+    padding: 12px 26px;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--color-muted);
+    white-space: nowrap;
+    background: transparent;
+    border: 0;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: color 0.2s, background 0.2s;
+}
+
+.tabs__btn:hover {
+    color: var(--color-dark);
+}
+
+.tabs__btn:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+}
+
+.tabs__btn--active {
+    color: var(--color-primary);
+}
+
+/* Пока бегунка нет в разметке, подсвечиваем активную кнопку сама */
+.tabs__nav:not(:has(.tabs__indicator)) .tabs__btn--active {
+    background: #fff;
+    box-shadow: 0 2px 8px rgba(20, 35, 59, 0.12);
+}
+
+.tabs__panel {
+    display: none;
+}
+
+.tabs__panel--active {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 48px;
+    animation: tabs-fade 0.35s ease;
+}
+
+@keyframes tabs-fade {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Левая часть панели: место под планировку */
+.tabs__media {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 340px;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--color-muted);
+    background:
+        linear-gradient(var(--color-line) 1px, transparent 1px) 0 0 / 100% 24px,
+        linear-gradient(90deg, var(--color-line) 1px, transparent 1px) 0 0 / 24px 100%,
+        #f9fafc;
+    border: 2px dashed var(--color-line);
+    border-radius: var(--radius);
+}
+
+/* Правая часть панели: описание */
+.tabs__title {
+    margin-bottom: 18px;
+    font-size: 26px;
+    color: var(--color-dark);
+}
+
+.tabs__list {
+    margin-bottom: 22px;
+}
+
+.tabs__list li {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px dashed var(--color-line);
+}
+
+.tabs__list span {
+    color: var(--color-muted);
+}
+
+.tabs__list b {
+    color: var(--color-dark);
+}
+
+.tabs__price {
+    margin-bottom: 20px;
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--color-primary);
+}
+
+@media (max-width: 860px) {
+    .tabs__panel--active {
+        grid-template-columns: 1fr;
+        gap: 28px;
+    }
+
+    .tabs__media {
+        min-height: 240px;
+    }
+
+    .tabs__nav {
+        display: flex;
+    }
+
+    .tabs__btn {
+        flex: 1;
+        padding: 12px 16px;
+    }
+}
+
+/* ===== Форма ===== */
+
+.form__group {
+    margin-bottom: 18px;
+}
+
+.form__group label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--color-dark);
+}
+
+.form select,
+.form input {
+    width: 100%;
+    padding: 14px 16px;
+    font-family: inherit;
+    font-size: 16px;
+    color: var(--color-text);
+    background: #fff;
+    border: 2px solid var(--color-line);
+    border-radius: var(--radius-small);
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form select:focus,
+.form input:focus {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 4px rgba(31, 79, 143, 0.15);
+}
+
+.form input:user-invalid,
+.form select:user-invalid {
+    border-color: #d64545;
+}
+
+.form__note {
+    margin-top: 14px;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--color-muted);
+    text-align: center;
+}
+
+.header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(255, 255, 255, 0.96);
+    border-bottom: 1px solid var(--color-line);
+    backdrop-filter: blur(8px);
+}
+
+.header__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    height: 70px;
+}
+
+.logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--color-dark);
+}
+
+.logo__mark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    font-size: 20px;
+    color: #fff;
+    background: linear-gradient(135deg, var(--color-primary), var(--color-dark));
+    border-radius: 10px;
+}
+
+.logo--light {
+    color: #fff;
+}
+
+.nav {
+    display: flex;
+    gap: 28px;
+}
+
+.nav a {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--color-text);
+    transition: color 0.2s;
+}
+
+.nav a:hover {
+    color: var(--color-accent);
+}

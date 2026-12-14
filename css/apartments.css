@@ -1,7 +1,3 @@
-/* ===== Стили только страницы «Квартиры» (pages/apartments.html) ===== */
-
-/* ----- Карточки квартир ----- */
-
 .cards {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -41,7 +37,6 @@
     border-radius: 20px;
 }
 
-/* Схема планировки */
 .card__plan {
     display: flex;
     align-items: center;
@@ -98,8 +93,6 @@
     font-weight: 700;
     color: var(--color-primary);
 }
-
-/* ===== Адаптив ===== */
 
 @media (max-width: 1024px) {
     .cards {

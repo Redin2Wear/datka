@@ -4,32 +4,16 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Datka Kurulus</title>
-    <link rel="icon" type="image/png" href="assets/icons/favicon.svg">
+    <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
     <link rel="stylesheet" href="css/core.css">
     <link rel="stylesheet" href="css/index.css">
 </head>
-<body>
+<body data-page="home">
 
-    <!-- Шапка -->
-    <header class="header">
-        <div class="container header__inner">
-            <a href="index.html" class="logo">
-                <img class="logo__img" src="assets/icons/logo.svg" alt="" width="44" height="44">
-                <span class="logo__text">ЖК «Датка»</span>
-            </a>
-            <nav class="nav" aria-label="Главное меню">
-                <a href="index.html" class="nav__link--active">Главная</a>
-                <a href="pages/about.html">О комплексе</a>
-                <a href="pages/apartments.html">Квартиры</a>
-                <a href="#contacts">Контакты</a>
-            </nav>
-            <a href="#request" class="btn btn--small">Оставить заявку</a>
-        </div>
-    </header>
+    <header class="header"></header>
 
     <main id="top">
 
-        <!-- Главный экран -->
         <section class="hero">
             <div class="container hero__inner">
                 <div class="hero__content">
@@ -50,7 +34,6 @@
             </div>
         </section>
 
-        <!-- Цифры -->
         <section class="facts">
             <div class="container facts__grid">
                 <div class="fact">
@@ -72,7 +55,6 @@
             </div>
         </section>
 
-        <!-- Квартиры: краткие плитки, ведут на страницу квартир -->
         <section class="section">
             <div class="container">
                 <p class="eyebrow">Квартиры</p>
@@ -110,7 +92,6 @@
             </div>
         </section>
 
-        <!-- О комплексе: краткий блок, ведёт на страницу «О комплексе» -->
         <section class="section section--alt">
             <div class="container teaser">
                 <div class="teaser__text">
@@ -139,7 +120,6 @@
             </div>
         </section>
 
-        <!-- Форма заявки -->
         <section class="section section--dark" id="request">
             <div class="container request">
                 <div class="request__text">
@@ -197,36 +177,8 @@
 
     </main>
 
-    <!-- Подвал -->
-    <footer class="footer" id="contacts">
-        <div class="container footer__grid">
-            <div>
-                <a href="#top" class="logo logo--light">
-                    <img class="logo__img" src="assets/icons/logo.svg" alt="" width="44" height="44">
-                    <span class="logo__text">ЖК «Датка»</span>
-                </a>
-                <p class="footer__about">Жилой комплекс в городе Ош от застройщика Datka Kurulus.</p>
-            </div>
-            <div>
-                <h4>Адрес</h4>
-                <p>г. Ош, ул. Курманжан Датка, 125</p>
-                <p>Офис продаж на территории комплекса</p>
-            </div>
-            <div>
-                <h4>Контакты</h4>
-                <p><a href="tel:+996555000000">+996 555 00-00-00</a></p>
-                <p><a href="mailto:info@datka-kurulus.kg">info@datka-kurulus.kg</a></p>
-            </div>
-            <div>
-                <h4>Режим работы</h4>
-                <p>Пн–Сб: 9:00 – 18:00</p>
-                <p>Вс: выходной</p>
-            </div>
-        </div>
-        <div class="container footer__bottom">
-            <p>© 2026 Datka Kurulus. Все данные на странице приведены для примера.</p>
-        </div>
-    </footer>
+    <footer class="footer" id="contacts"></footer>
 
+    <script src="js/main.js" defer></script>
 </body>
 </html>

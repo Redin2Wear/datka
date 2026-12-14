@@ -68,8 +68,6 @@ h1, h2, h3, h4, p {
     padding: 0 20px;
 }
 
-/* ===== Кнопки ===== */
-
 .btn {
     display: inline-block;
     padding: 14px 28px;
@@ -123,8 +121,6 @@ h1, h2, h3, h4, p {
     border-color: var(--color-accent-hover);
 }
 
-/* ===== Секции и заголовки ===== */
-
 .section {
     padding: 90px 0;
 }
@@ -168,13 +164,12 @@ h1, h2, h3, h4, p {
     color: var(--color-muted);
 }
 
-/* ===== Шапка ===== */
-
 .header {
     position: sticky;
     top: 0;
     z-index: 100;
     background: rgba(255, 255, 255, 0.96);
+    min-height: 71px;
     border-bottom: 1px solid var(--color-line);
     backdrop-filter: blur(8px);
 }
@@ -206,16 +201,23 @@ h1, h2, h3, h4, p {
     color: #fff;
 }
 
-/* На тёмном подвале логотип стоит на светлой плашке */
 .logo--light .logo__img {
     padding: 3px;
     background: #fff;
     border-radius: 10px;
 }
 
+.header__menu {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    gap: 24px;
+}
+
 .nav {
     display: flex;
     gap: 28px;
+    margin: 0 auto;
 }
 
 .nav a {
@@ -231,13 +233,61 @@ h1, h2, h3, h4, p {
     color: var(--color-accent);
 }
 
-/* Пункт меню текущей страницы */
 .nav a.nav__link--active {
     color: var(--color-dark);
     border-bottom-color: var(--color-accent);
 }
 
-/* ===== Баннер внутренних страниц ===== */
+.burger {
+    display: none;
+    position: relative;
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    background: transparent;
+    border: 1px solid var(--color-line);
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.burger:hover {
+    background: var(--color-bg-alt);
+}
+
+.burger:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+}
+
+.burger span {
+    position: absolute;
+    left: 11px;
+    right: 11px;
+    height: 2px;
+    background: var(--color-dark);
+    border-radius: 2px;
+    transition: top 0.25s, transform 0.25s, opacity 0.2s;
+}
+
+.burger span:nth-child(1) { top: 14px; }
+.burger span:nth-child(2) { top: 21px; }
+.burger span:nth-child(3) { top: 28px; }
+
+.header--open .burger span:nth-child(1) {
+    top: 21px;
+    transform: rotate(45deg);
+}
+
+.header--open .burger span:nth-child(2) {
+    opacity: 0;
+}
+
+.header--open .burger span:nth-child(3) {
+    top: 21px;
+    transform: rotate(-45deg);
+}
 
 .page-hero {
     padding: 64px 0;
@@ -269,8 +319,6 @@ h1, h2, h3, h4, p {
     color: rgba(255, 255, 255, 0.85);
 }
 
-/* ===== CTA-блок в конце страницы ===== */
-
 .cta {
     padding: 56px 0;
     color: rgba(255, 255, 255, 0.85);
@@ -289,13 +337,6 @@ h1, h2, h3, h4, p {
     font-size: 28px;
     color: #fff;
 }
-
-/* ===== Tabs / tab slider =====
-   Классы, которыми управляет js/tabs.js:
-   - активная кнопка  .tabs__btn--active
-   - активная панель  .tabs__panel--active
-   - бегунок .tabs__indicator двигают переменные --tab-x и --tab-width
-*/
 
 .tabs__nav {
     position: relative;
@@ -359,7 +400,6 @@ h1, h2, h3, h4, p {
     color: var(--color-primary);
 }
 
-/* Если бегунка в разметке нет, активная кнопка подсвечивается сама */
 .tabs__nav:not(:has(.tabs__indicator)) .tabs__btn--active {
     background: #fff;
     box-shadow: 0 2px 8px rgba(20, 35, 59, 0.12);
@@ -438,8 +478,6 @@ h1, h2, h3, h4, p {
     color: var(--color-primary);
 }
 
-/* ===== Форма ===== */
-
 .form__group {
     margin-bottom: 18px;
 }
@@ -485,8 +523,6 @@ h1, h2, h3, h4, p {
     text-align: center;
 }
 
-/* ===== Подвал ===== */
-
 .footer {
     padding: 60px 0 0;
     color: rgba(255, 255, 255, 0.75);
@@ -528,8 +564,6 @@ h1, h2, h3, h4, p {
     border-top: 1px solid rgba(255, 255, 255, 0.12);
 }
 
-/* ===== Адаптив общих блоков ===== */
-
 @media (max-width: 1024px) {
     .footer__grid {
         grid-template-columns: repeat(2, 1fr);
@@ -538,24 +572,63 @@ h1, h2, h3, h4, p {
 
 @media (max-width: 860px) {
     html {
-        scroll-padding-top: 110px;
+        scroll-padding-top: 76px;
     }
 
-    /* Меню уходит во вторую строку шапки и листается пальцем */
+    .header {
+        min-height: 65px;
+    }
+
     .header__inner {
-        flex-wrap: wrap;
-        gap: 10px 16px;
-        height: auto;
-        padding-top: 12px;
-        padding-bottom: 12px;
+        height: 64px;
+    }
+
+    .burger {
+        display: block;
+    }
+
+    .header__menu {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 6px 20px 22px;
+        background: #fff;
+        border-bottom: 1px solid var(--color-line);
+        box-shadow: 0 20px 30px rgba(20, 35, 59, 0.12);
+    }
+
+    .header--open .header__menu {
+        display: flex;
+        animation: tabs-fade 0.25s ease;
     }
 
     .nav {
-        order: 3;
-        width: 100%;
-        gap: 22px;
-        overflow-x: auto;
-        white-space: nowrap;
+        flex-direction: column;
+        gap: 0;
+        margin: 0;
+    }
+
+    .nav a {
+        padding: 14px 0;
+        font-size: 17px;
+        border-bottom: 1px solid var(--color-line);
+    }
+
+    .nav a.nav__link--active {
+        color: var(--color-accent);
+        border-bottom-color: var(--color-line);
+    }
+
+    .header__menu .btn {
+        display: block;
+        margin-top: 18px;
+        padding: 14px 20px;
+        font-size: 16px;
     }
 
     .section {

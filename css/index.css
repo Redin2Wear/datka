@@ -40,7 +40,6 @@
     border-color: var(--color-accent-hover);
 }
 
-/* Фото дома */
 .hero__visual {
     display: flex;
     justify-content: center;
@@ -48,13 +47,12 @@
 
 .hero__image {
     width: 100%;
+    height: auto;
     aspect-ratio: 4 / 3;
     object-fit: cover;
     border-radius: var(--radius);
     box-shadow: 0 30px 60px rgba(0, 0, 0, 0.35);
 }
-
-/* ----- Цифры ----- */
 
 .facts {
     background: #fff;
@@ -88,8 +86,6 @@
     font-size: 14px;
     color: var(--color-muted);
 }
-
-/* ----- Плитки квартир (ведут на страницу квартир) ----- */
 
 .tiles {
     display: grid;
@@ -146,8 +142,6 @@
     color: var(--color-primary);
 }
 
-/* ----- Краткий блок «О комплексе» ----- */
-
 .teaser {
     display: grid;
     grid-template-columns: 1.1fr 0.9fr;
@@ -181,8 +175,6 @@
     color: var(--color-muted);
 }
 
-/* ----- Заявка ----- */
-
 .request {
     display: grid;
     grid-template-columns: 1fr 0.9fr;
@@ -201,8 +193,6 @@
     border-radius: var(--radius);
     box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
 }
-
-/* ===== Адаптив ===== */
 
 @media (max-width: 1024px) {
     .tiles {

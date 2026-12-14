@@ -1,0 +1,114 @@
+/* ===== Стили только страницы «Квартиры» (pages/apartments.html) ===== */
+
+/* ----- Карточки квартир ----- */
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+}
+
+.card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: #fff;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-hover);
+}
+
+.card--hit {
+    outline: 2px solid var(--color-accent);
+}
+
+.card__badge {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    z-index: 2;
+    padding: 4px 12px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #fff;
+    background: var(--color-accent);
+    border-radius: 20px;
+}
+
+/* Схема планировки */
+.card__plan {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 190px;
+    padding: 14px;
+    background: #fff;
+    border-bottom: 1px solid var(--color-line);
+}
+
+.card__plan img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+.card__body {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 24px;
+}
+
+.card__title {
+    margin-bottom: 14px;
+    font-size: 22px;
+    color: var(--color-dark);
+}
+
+.card__params {
+    margin-bottom: 18px;
+}
+
+.card__params li {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+    font-size: 15px;
+    border-bottom: 1px dashed var(--color-line);
+}
+
+.card__params span {
+    color: var(--color-muted);
+}
+
+.card__params b {
+    color: var(--color-dark);
+}
+
+.card__price {
+    margin-top: auto;
+    margin-bottom: 16px;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--color-primary);
+}
+
+/* ===== Адаптив ===== */
+
+@media (max-width: 1024px) {
+    .cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 560px) {
+    .cards {
+        grid-template-columns: 1fr;
+    }
+}

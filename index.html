@@ -25,7 +25,7 @@
                     </p>
                     <div class="hero__actions">
                         <a href="pages/apartments.html" class="btn">Выбрать квартиру</a>
-                        <a href="#request" class="btn btn--ghost">Узнать условия</a>
+                        <button type="button" class="btn btn--ghost" data-modal-open>Узнать условия</button>
                     </div>
                 </div>
                 <div class="hero__visual">
@@ -117,61 +117,6 @@
                         <span>Первоначальный взнос от 20% и удобный график платежей</span>
                     </li>
                 </ul>
-            </div>
-        </section>
-
-        <section class="section section--dark" id="request">
-            <div class="container request">
-                <div class="request__text">
-                    <p class="eyebrow eyebrow--light">Заявка</p>
-                    <h2 class="section__title section__title--light">Узнайте условия покупки</h2>
-                    <p>
-                        Выберите квартиру и первоначальный взнос, оставьте номер телефона —
-                        менеджер свяжется с вами и расскажет о ценах и графике платежей.
-                    </p>
-                </div>
-
-                <form class="form" action="#" method="post">
-                    <div class="form__group">
-                        <label for="apartment">Квартира</label>
-                        <select id="apartment" name="apartment" required>
-                            <option value="" disabled selected>Выберите квартиру</option>
-                            <option value="1">1-комнатная · 41 м² · от 3 690 000 сом</option>
-                            <option value="2">2-комнатная · 58 м² · от 5 220 000 сом</option>
-                            <option value="3">3-комнатная · 79 м² · от 7 110 000 сом</option>
-                            <option value="4">4-комнатная · 102 м² · от 9 180 000 сом</option>
-                        </select>
-                    </div>
-
-                    <div class="form__group">
-                        <label for="deposit">Первоначальный взнос</label>
-                        <select id="deposit" name="deposit" required>
-                            <option value="" disabled selected>Выберите процент</option>
-                            <option value="20">20%</option>
-                            <option value="30">30%</option>
-                            <option value="40">40%</option>
-                            <option value="50">50%</option>
-                            <option value="60">60%</option>
-                            <option value="70">70%</option>
-                        </select>
-                    </div>
-
-                    <div class="form__group">
-                        <label for="phone">Номер телефона</label>
-                        <input
-                            type="tel"
-                            id="phone"
-                            name="phone"
-                            placeholder="+996 (___) __-__-__"
-                            pattern="[0-9+()\s\-]{9,18}"
-                            inputmode="tel"
-                            autocomplete="tel"
-                            required>
-                    </div>
-
-                    <button type="submit" class="btn btn--block btn--accent">Отправить заявку</button>
-                    <p class="form__note">Нажимая на кнопку, вы соглашаетесь на обработку персональных данных.</p>
-                </form>
             </div>
         </section>
 

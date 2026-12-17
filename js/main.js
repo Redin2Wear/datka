@@ -33,7 +33,7 @@ const generateHeader = () => {
                 <nav class="nav" aria-label="Главное меню">
                     ${links}
                 </nav>
-                <a href="${root}index.html#request" class="btn btn--small">Оставить заявку</a>
+                <button type="button" class="btn btn--small" data-modal-open>Оставить заявку</button>
             </div>
         </div>
     `
@@ -48,7 +48,7 @@ const toggleMenu = (isOpen) => {
 
 const initBurger = () => {
     const burger = document.querySelector('.burger')
-    const menuLinks = document.querySelectorAll('.header__menu a')
+    const menuLinks = document.querySelectorAll('.header__menu a, .header__menu button')
 
     burger.onclick = () => {
         toggleMenu(!header.classList.contains('header--open'))
@@ -99,6 +99,84 @@ const generateFooter = () => {
     `
 }
 
+const generateModal = () => {
+    document.body.insertAdjacentHTML('beforeend', `
+        <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+            <div class="modal__window">
+                <button class="modal__close" type="button" aria-label="Закрыть окно"></button>
+                <img class="modal__logo" src="${root}assets/icons/logo.svg" alt="" width="52" height="52">
+                <p class="eyebrow">Заявка</p>
+                <h2 class="modal__title" id="modal-title">Узнайте условия покупки</h2>
+                <p class="modal__text">
+                    Выберите квартиру и первоначальный взнос, оставьте номер телефона —
+                    менеджер свяжется с вами.
+                </p>
+                <div class="form">
+                    <div class="form__group">
+                        <label for="modal-apartment">Квартира</label>
+                        <select id="modal-apartment">
+                            <option value="" disabled selected>Выберите квартиру</option>
+                            <option value="1">1-комнатная · 41 м² · от 3 690 000 сом</option>
+                            <option value="2">2-комнатная · 58 м² · от 5 220 000 сом</option>
+                            <option value="3">3-комнатная · 79 м² · от 7 110 000 сом</option>
+                            <option value="4">4-комнатная · 102 м² · от 9 180 000 сом</option>
+                        </select>
+                    </div>
+                    <div class="form__group">
+                        <label for="modal-deposit">Первоначальный взнос</label>
+                        <select id="modal-deposit">
+                            <option value="" disabled selected>Выберите процент</option>
+                            <option value="20">20%</option>
+                            <option value="30">30%</option>
+                            <option value="40">40%</option>
+                            <option value="50">50%</option>
+                            <option value="60">60%</option>
+                            <option value="70">70%</option>
+                        </select>
+                    </div>
+                    <div class="form__group">
+                        <label for="modal-phone">Номер телефона</label>
+                        <input type="tel" id="modal-phone" placeholder="+996 (___) __-__-__" inputmode="tel" autocomplete="tel">
+                    </div>
+                    <button type="button" class="btn btn--block btn--accent">Отправить заявку</button>
+                </div>
+            </div>
+        </div>
+    `)
+}
+
+const openModal = () => {
+    document.querySelector('.modal').classList.add('modal--open')
+    document.body.classList.add('no-scroll')
+}
+
+const closeModal = () => {
+    document.querySelector('.modal').classList.remove('modal--open')
+    document.body.classList.remove('no-scroll')
+}
+
+const initModal = () => {
+    const modal = document.querySelector('.modal')
+    const openButtons = document.querySelectorAll('[data-modal-open]')
+    const closeButton = document.querySelector('.modal__close')
+
+    openButtons.forEach((button) => {
+        button.addEventListener('click', openModal)
+    })
+
+    closeButton.onclick = closeModal
+
+    modal.onclick = (event) => {
+        if (event.target === modal) closeModal()
+    }
+
+    document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') closeModal()
+    })
+}
+
 generateHeader()
 initBurger()
 generateFooter()
+generateModal()
+initModal()

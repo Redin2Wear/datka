@@ -3,8 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0b1a33">
     <title>О комплексе — Datka Kurulus</title>
     <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../css/core.css">
     <link rel="stylesheet" href="../css/about.css">
 </head>
@@ -21,7 +25,7 @@
                     <span>/</span>
                     <span>О комплексе</span>
                 </nav>
-                <h1 class="page-hero__title">О жилом комплексе «Датка»</h1>
+                <h1 class="page-hero__title">О жилом комплексе <span class="grad">«Датка»</span></h1>
                 <p class="page-hero__text">
                     Современный дом в Оше с закрытым двором, подземным паркингом
                     и развитой инфраструктурой рядом.
@@ -63,32 +67,32 @@
                 <h2 class="section__title">Почему выбирают ЖК «Датка»</h2>
 
                 <div class="features">
-                    <div class="feature">
+                    <div class="feature reveal">
                         <div class="feature__icon">01</div>
                         <h3>Закрытый двор</h3>
                         <p>Территория без машин, охрана и видеонаблюдение круглосуточно.</p>
                     </div>
-                    <div class="feature">
+                    <div class="feature reveal">
                         <div class="feature__icon">02</div>
                         <h3>Подземный паркинг</h3>
                         <p>Тёплое место для автомобиля, вход прямо в подъезд.</p>
                     </div>
-                    <div class="feature">
+                    <div class="feature reveal">
                         <div class="feature__icon">03</div>
                         <h3>Всё рядом</h3>
                         <p>Школа, детский сад, магазины и парк в пяти минутах пешком.</p>
                     </div>
-                    <div class="feature">
+                    <div class="feature reveal">
                         <div class="feature__icon">04</div>
                         <h3>Рассрочка</h3>
                         <p>Первоначальный взнос от 20% и удобный график платежей.</p>
                     </div>
-                    <div class="feature">
+                    <div class="feature reveal">
                         <div class="feature__icon">05</div>
                         <h3>Ипотека</h3>
                         <p>Работаем с ведущими банками, поможем с оформлением документов.</p>
                     </div>
-                    <div class="feature">
+                    <div class="feature reveal">
                         <div class="feature__icon">06</div>
                         <h3>Надёжный застройщик</h3>
                         <p>Строим по графику, все разрешения и документы в открытом доступе.</p>
@@ -97,13 +101,88 @@
             </div>
         </section>
 
+        <section class="section section--dark">
+            <div class="container infra">
+                <div class="infra__text">
+                    <p class="eyebrow eyebrow--light">Инфраструктура</p>
+                    <h2 class="section__title section__title--light">Всё нужное — рядом с домом</h2>
+                    <p class="section__lead">Расстояния указаны от территории комплекса. Центр города — в десяти минутах.</p>
+                    <ul class="infra__list">
+                        <li><span>Школа</span><b>3 мин</b></li>
+                        <li><span>Детский сад</span><b>4 мин</b></li>
+                        <li><span>Парк</span><b>5 мин</b></li>
+                        <li><span>Рынок</span><b>7 мин</b></li>
+                        <li><span>Поликлиника</span><b>8 мин</b></li>
+                        <li><span>Центр города</span><b>10 мин</b></li>
+                    </ul>
+                </div>
+                <div class="radar" aria-hidden="true">
+                    <span class="radar__ring"></span>
+                    <span class="radar__ring"></span>
+                    <span class="radar__ring"></span>
+                    <span class="radar__sweep"></span>
+                    <span class="radar__center">ЖК</span>
+                    <span class="radar__dot" style="--x: 24%; --y: 30%"></span>
+                    <span class="radar__dot" style="--x: 70%; --y: 22%"></span>
+                    <span class="radar__dot" style="--x: 82%; --y: 58%"></span>
+                    <span class="radar__dot" style="--x: 60%; --y: 82%"></span>
+                    <span class="radar__dot" style="--x: 22%; --y: 70%"></span>
+                    <span class="radar__dot" style="--x: 40%; --y: 12%"></span>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container progress">
+                <div class="progress__ring">
+                    <div class="ring" style="--p: 50">
+                        <div class="ring__inner">
+                            <strong>50%</strong>
+                            <span>готовность</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="progress__text">
+                    <p class="eyebrow">Ход строительства</p>
+                    <h2 class="section__title">Строим по графику</h2>
+                    <p class="section__lead">Сдача обоих домов запланирована на IV квартал 2027 года.</p>
+                    <ul class="stages">
+                        <li class="stage">
+                            <div class="stage__head"><span>Котлован и фундамент</span><b>100%</b></div>
+                            <div class="bar" style="--p: 100"><span></span></div>
+                        </li>
+                        <li class="stage">
+                            <div class="stage__head"><span>Каркас 1-го дома</span><b>80%</b></div>
+                            <div class="bar" style="--p: 80"><span></span></div>
+                        </li>
+                        <li class="stage">
+                            <div class="stage__head"><span>Каркас 2-го дома</span><b>45%</b></div>
+                            <div class="bar" style="--p: 45"><span></span></div>
+                        </li>
+                        <li class="stage">
+                            <div class="stage__head"><span>Инженерные сети</span><b>25%</b></div>
+                            <div class="bar" style="--p: 25"><span></span></div>
+                        </li>
+                        <li class="stage">
+                            <div class="stage__head"><span>Фасад и благоустройство</span><b>0%</b></div>
+                            <div class="bar" style="--p: 0"><span></span></div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
         <section class="cta">
             <div class="container cta__inner">
                 <div>
-                    <h2 class="cta__title">Подберём квартиру под ваш бюджет</h2>
+                    <p class="eyebrow eyebrow--light">Остались вопросы?</p>
+                    <h2 class="cta__title">Приезжайте на экскурсию по стройке</h2>
                     <p>Оставьте заявку, и менеджер расскажет об условиях покупки.</p>
                 </div>
-                <button type="button" class="btn btn--accent" data-modal-open>Оставить заявку</button>
+                <div class="cta__actions">
+                    <button type="button" class="btn btn--accent" data-modal-open>Оставить заявку</button>
+                    <a href="tel:+996555000000" class="btn btn--ghost">+996 555 00-00-00</a>
+                </div>
             </div>
         </section>
 

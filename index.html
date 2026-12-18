@@ -3,8 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0b1a33">
+    <meta name="description" content="ЖК «Датка» в Оше: квартиры от 1 до 4 комнат, закрытый двор, подземный паркинг, умный дом, рассрочка и ипотека.">
     <title>Datka Kurulus</title>
     <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/core.css">
     <link rel="stylesheet" href="css/index.css">
 </head>
@@ -17,74 +22,112 @@
         <section class="hero">
             <div class="container hero__inner">
                 <div class="hero__content">
-                    <p class="eyebrow">г. Ош · Строительство ведёт Datka Kurulus</p>
-                    <h1 class="hero__title">ЖК «Датка» — квартиры для жизни в центре Оша</h1>
+                    <p class="eyebrow eyebrow--light eyebrow--live"><span class="pulse"></span>Идёт продажа · г. Ош · Datka Kurulus</p>
+                    <h1 class="hero__title">ЖК <span class="grad">«Датка»</span> — квартиры для жизни в центре Оша</h1>
                     <p class="hero__text">
                         От уютных однокомнатных до просторных четырёхкомнатных квартир.
-                        Закрытый двор, подземный паркинг и всё необходимое в пешей доступности.
+                        Закрытый двор, подземный паркинг, умный дом и всё необходимое в пешей доступности.
                     </p>
                     <div class="hero__actions">
-                        <a href="pages/apartments.html" class="btn">Выбрать квартиру</a>
+                        <a href="pages/apartments.html" class="btn btn--accent">Выбрать квартиру</a>
                         <button type="button" class="btn btn--ghost" data-modal-open>Узнать условия</button>
                     </div>
+                    <ul class="hero__badges">
+                        <li><b>0%</b>переплаты по рассрочке</li>
+                        <li><b>от 20%</b>первоначальный взнос</li>
+                        <li><b>3 м</b>высота потолков</li>
+                    </ul>
                 </div>
                 <div class="hero__visual">
-                    <img class="hero__image" src="assets/images/hero.jpg" alt="Жилой комплекс «Датка»: два 12-этажных дома и двор с детскими площадками" width="1344" height="756">
+                    <div class="hero__frame">
+                        <img class="hero__image" src="assets/images/hero.jpg" alt="Жилой комплекс «Датка»: два 12-этажных дома и двор с детскими площадками" width="1344" height="756">
+                    </div>
+                    <div class="chip chip--top">
+                        <span class="chip__label">Цена за м²</span>
+                        <b class="chip__value">от 90 000 сом</b>
+                    </div>
+                    <div class="chip chip--bottom">
+                        <span class="chip__label">Сдача дома</span>
+                        <b class="chip__value">IV кв. 2027</b>
+                    </div>
                 </div>
             </div>
         </section>
 
+        <div class="ticker" aria-hidden="true">
+            <div class="ticker__track">
+                <span>Закрытый двор</span><span>Подземный паркинг</span><span>Умный дом</span><span>Панорамные окна</span><span>Рассрочка без переплат</span><span>Ипотека</span><span>Видеонаблюдение 24/7</span>
+                <span>Закрытый двор</span><span>Подземный паркинг</span><span>Умный дом</span><span>Панорамные окна</span><span>Рассрочка без переплат</span><span>Ипотека</span><span>Видеонаблюдение 24/7</span>
+            </div>
+        </div>
+
         <section class="facts">
             <div class="container facts__grid">
-                <div class="fact">
+                <div class="fact reveal">
                     <strong>12</strong>
                     <span>этажей</span>
                 </div>
-                <div class="fact">
+                <div class="fact reveal">
                     <strong>216</strong>
                     <span>квартир</span>
                 </div>
-                <div class="fact">
+                <div class="fact reveal">
                     <strong>от 41 м²</strong>
                     <span>площадь квартир</span>
                 </div>
-                <div class="fact">
+                <div class="fact reveal">
                     <strong>IV кв. 2027</strong>
                     <span>сдача дома</span>
                 </div>
             </div>
         </section>
 
-        <section class="section">
+        <section class="section section--alt">
             <div class="container">
-                <p class="eyebrow">Квартиры</p>
+                <p class="eyebrow">01 / Квартиры</p>
                 <h2 class="section__title">От 1 до 4 комнат</h2>
-                <p class="section__lead">Выберите планировку, которая подходит вашей семье.</p>
+                <p class="section__lead">Выберите планировку, которая подходит вашей семье. Цена всех квартир одинакова: 90 000 сом за квадратный метр.</p>
 
                 <div class="tiles">
-                    <a href="pages/apartments.html" class="tile">
+                    <a href="pages/apartments.html" class="tile reveal">
+                        <span class="tile__plan"><img src="assets/images/plan-1.png" alt="Планировка 1-комнатной квартиры" loading="lazy"></span>
                         <span class="tile__rooms">1</span>
-                        <span class="tile__name">1-комнатная</span>
-                        <span class="tile__area">41 м²</span>
-                        <span class="tile__price">от 3 690 000 сом</span>
+                        <span class="tile__body">
+                            <span class="tile__name">1-комнатная</span>
+                            <span class="tile__area">41 м²</span>
+                            <span class="tile__price">от 3 690 000 сом</span>
+                        </span>
+                        <span class="tile__arrow" aria-hidden="true">→</span>
                     </a>
-                    <a href="pages/apartments.html" class="tile">
+                    <a href="pages/apartments.html" class="tile reveal">
+                        <span class="tile__plan"><img src="assets/images/plan-2.png" alt="Планировка 2-комнатной квартиры" loading="lazy"></span>
                         <span class="tile__rooms">2</span>
-                        <span class="tile__name">2-комнатная</span>
-                        <span class="tile__area">58 м²</span>
-                        <span class="tile__price">от 5 220 000 сом</span>
+                        <span class="tile__body">
+                            <span class="tile__name">2-комнатная</span>
+                            <span class="tile__area">58 м²</span>
+                            <span class="tile__price">от 5 220 000 сом</span>
+                        </span>
+                        <span class="tile__arrow" aria-hidden="true">→</span>
                     </a>
-                    <a href="pages/apartments.html" class="tile">
+                    <a href="pages/apartments.html" class="tile reveal">
+                        <span class="tile__plan"><img src="assets/images/plan-3.png" alt="Планировка 3-комнатной квартиры" loading="lazy"></span>
                         <span class="tile__rooms">3</span>
-                        <span class="tile__name">3-комнатная</span>
-                        <span class="tile__area">79 м²</span>
-                        <span class="tile__price">от 7 110 000 сом</span>
+                        <span class="tile__body">
+                            <span class="tile__name">3-комнатная</span>
+                            <span class="tile__area">79 м²</span>
+                            <span class="tile__price">от 7 110 000 сом</span>
+                        </span>
+                        <span class="tile__arrow" aria-hidden="true">→</span>
                     </a>
-                    <a href="pages/apartments.html" class="tile">
+                    <a href="pages/apartments.html" class="tile reveal">
+                        <span class="tile__plan"><img src="assets/images/plan-4.png" alt="Планировка 4-комнатной квартиры" loading="lazy"></span>
                         <span class="tile__rooms">4</span>
-                        <span class="tile__name">4-комнатная</span>
-                        <span class="tile__area">102 м²</span>
-                        <span class="tile__price">от 9 180 000 сом</span>
+                        <span class="tile__body">
+                            <span class="tile__name">4-комнатная</span>
+                            <span class="tile__area">102 м²</span>
+                            <span class="tile__price">от 9 180 000 сом</span>
+                        </span>
+                        <span class="tile__arrow" aria-hidden="true">→</span>
                     </a>
                 </div>
 
@@ -92,10 +135,104 @@
             </div>
         </section>
 
+        <section class="section section--dark" id="smart">
+            <div class="container">
+                <p class="eyebrow eyebrow--light">02 / Технологии</p>
+                <h2 class="section__title section__title--light">Умный дом, которым удобно жить</h2>
+                <p class="section__lead">Современные инженерные решения работают в фоне: безопасность, связь и комфорт без лишних забот.</p>
+
+                <div class="tech__grid">
+                    <article class="tech-card reveal">
+                        <span class="tech-card__tag">24/7</span>
+                        <div class="tech-card__icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
+                        </div>
+                        <h3>Видеонаблюдение</h3>
+                        <p>Камеры во дворе, у подъездов и в паркинге. Архив записи хранится 30 дней.</p>
+                    </article>
+                    <article class="tech-card reveal">
+                        <span class="tech-card__tag">Смартфон</span>
+                        <div class="tech-card__icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+                        </div>
+                        <h3>Умный домофон</h3>
+                        <p>Открывайте подъезд и шлагбаум с телефона и смотрите, кто пришёл, где бы вы ни были.</p>
+                    </article>
+                    <article class="tech-card reveal">
+                        <span class="tech-card__tag">1 Гбит/с</span>
+                        <div class="tech-card__icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg>
+                        </div>
+                        <h3>Оптический интернет</h3>
+                        <p>Оптоволокно проведено в каждую квартиру: быстрый интернет и стабильная связь.</p>
+                    </article>
+                    <article class="tech-card reveal">
+                        <span class="tech-card__tag">LED</span>
+                        <div class="tech-card__icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                        </div>
+                        <h3>Энергоэффективность</h3>
+                        <p>Светодиодное освещение в местах общего пользования и счётчики с удалённым считыванием.</p>
+                    </article>
+                    <article class="tech-card reveal">
+                        <span class="tech-card__tag">Тихо</span>
+                        <div class="tech-card__icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.59 4.59A2 2 0 1 1 11 8H2m10.59 11.41A2 2 0 1 0 14 16H2m15.73-8.27A2.5 2.5 0 1 1 19.5 12H2"/></svg>
+                        </div>
+                        <h3>Приточная вентиляция</h3>
+                        <p>Свежий воздух без сквозняков и уличного шума, даже когда окна закрыты.</p>
+                    </article>
+                    <article class="tech-card reveal">
+                        <span class="tech-card__tag">Охрана</span>
+                        <div class="tech-card__icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                        </div>
+                        <h3>Контроль доступа</h3>
+                        <p>Закрытая территория, датчики дыма и протечек в общих зонах, круглосуточная охрана.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container">
+                <p class="eyebrow">03 / Покупка</p>
+                <h2 class="section__title">Как купить квартиру за четыре шага</h2>
+                <p class="section__lead">Мы сопровождаем сделку от первого звонка до получения ключей.</p>
+
+                <div class="steps">
+                    <div class="step reveal">
+                        <span class="step__num">01</span>
+                        <h3>Выберите квартиру</h3>
+                        <p>Подберите планировку и этаж вместе с менеджером.</p>
+                    </div>
+                    <div class="step reveal">
+                        <span class="step__num">02</span>
+                        <h3>Оставьте заявку</h3>
+                        <p>Мы расскажем о ценах и подготовим расчёт платежей.</p>
+                    </div>
+                    <div class="step reveal">
+                        <span class="step__num">03</span>
+                        <h3>Подпишите договор</h3>
+                        <p>Оформление в офисе продаж, все документы в открытом доступе.</p>
+                    </div>
+                    <div class="step reveal">
+                        <span class="step__num">04</span>
+                        <h3>Получите ключи</h3>
+                        <p>Приёмка квартиры после сдачи дома в IV квартале 2027 года.</p>
+                    </div>
+                </div>
+
+                <div class="steps__more">
+                    <a href="pages/apartments.html#payment" class="btn">Способы оплаты</a>
+                </div>
+            </div>
+        </section>
+
         <section class="section section--alt">
             <div class="container teaser">
                 <div class="teaser__text">
-                    <p class="eyebrow">О комплексе</p>
+                    <p class="eyebrow">04 / О комплексе</p>
                     <h2 class="section__title">Современный дом с продуманной территорией</h2>
                     <p>
                         Два кирпично-монолитных дома с просторными лоджиями, высокими потолками
@@ -104,19 +241,66 @@
                     <a href="pages/about.html" class="btn">Подробнее о комплексе</a>
                 </div>
                 <ul class="teaser__list">
-                    <li>
+                    <li class="reveal">
                         <b>Закрытый двор</b>
                         <span>Территория без машин, охрана и видеонаблюдение</span>
                     </li>
-                    <li>
+                    <li class="reveal">
                         <b>Подземный паркинг</b>
                         <span>Тёплое место для автомобиля с входом в подъезд</span>
                     </li>
-                    <li>
+                    <li class="reveal">
                         <b>Рассрочка и ипотека</b>
                         <span>Первоначальный взнос от 20% и удобный график платежей</span>
                     </li>
                 </ul>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container faq">
+                <div class="faq__side">
+                    <p class="eyebrow">05 / Вопросы</p>
+                    <h2 class="section__title">Частые вопросы</h2>
+                    <p class="section__lead">Не нашли ответ? Оставьте заявку, и менеджер ответит на всё лично.</p>
+                    <button type="button" class="btn btn--accent" data-modal-open>Задать вопрос</button>
+                </div>
+                <div class="faq__list">
+                    <details class="faq__item" open>
+                        <summary>Как купить квартиру в рассрочку?</summary>
+                        <p>Первоначальный взнос от 20%, остаток делится на равные ежемесячные платежи на срок до 36 месяцев без переплаты.</p>
+                    </details>
+                    <details class="faq__item">
+                        <summary>Можно ли купить квартиру в ипотеку?</summary>
+                        <p>Да, мы работаем с банками-партнёрами: поможем собрать документы и подать заявку.</p>
+                    </details>
+                    <details class="faq__item">
+                        <summary>Когда сдача дома?</summary>
+                        <p>Плановый срок сдачи обоих домов — IV квартал 2027 года.</p>
+                    </details>
+                    <details class="faq__item">
+                        <summary>Что входит в отделку?</summary>
+                        <p>Предчистовая отделка: стяжка, штукатурка, металлопластиковые окна, разводка электрики и сантехники, индивидуальное отопление.</p>
+                    </details>
+                    <details class="faq__item">
+                        <summary>Есть ли парковка?</summary>
+                        <p>Да, подземный паркинг с входом прямо в подъезд, а во дворе предусмотрены гостевые места.</p>
+                    </details>
+                </div>
+            </div>
+        </section>
+
+        <section class="cta">
+            <div class="container cta__inner">
+                <div>
+                    <p class="eyebrow eyebrow--light">Запись на просмотр</p>
+                    <h2 class="cta__title">Приезжайте в офис продаж и выберите свою квартиру</h2>
+                    <p>Оставьте заявку, и менеджер расскажет о ценах и графике платежей.</p>
+                </div>
+                <div class="cta__actions">
+                    <button type="button" class="btn btn--accent" data-modal-open>Оставить заявку</button>
+                    <a href="tel:+996555000000" class="btn btn--ghost">+996 555 00-00-00</a>
+                </div>
             </div>
         </section>
 

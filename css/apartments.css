@@ -1,7 +1,7 @@
 .cards {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: 24px;
+    gap: 22px;
 }
 
 .card {
@@ -10,31 +10,36 @@
     flex-direction: column;
     overflow: hidden;
     background: #fff;
+    border: 1px solid var(--color-line);
     border-radius: var(--radius);
-    box-shadow: var(--shadow);
-    transition: transform 0.25s, box-shadow 0.25s;
+    transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
 }
 
 .card:hover {
     transform: translateY(-6px);
+    border-color: rgba(35, 88, 184, 0.35);
     box-shadow: var(--shadow-hover);
 }
 
 .card--hit {
-    outline: 2px solid var(--color-accent);
+    border-color: var(--color-accent);
+    box-shadow: 0 0 0 1px var(--color-accent), 0 18px 50px rgba(255, 122, 26, 0.18);
 }
 
 .card__badge {
     position: absolute;
     top: 14px;
-    left: 14px;
+    right: 14px;
     z-index: 2;
-    padding: 4px 12px;
-    font-size: 12px;
+    padding: 5px 12px;
+    font-family: var(--font-mono);
+    font-size: 11px;
     font-weight: 700;
-    color: #fff;
-    background: var(--color-accent);
-    border-radius: 20px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-ink);
+    background: linear-gradient(135deg, var(--color-accent), var(--color-accent-2));
+    border-radius: 99px;
 }
 
 .card__plan {
@@ -42,8 +47,11 @@
     align-items: center;
     justify-content: center;
     height: 190px;
-    padding: 14px;
-    background: #fff;
+    padding: 16px;
+    background:
+        linear-gradient(var(--color-line) 1px, transparent 1px) 0 0 / 22px 22px,
+        linear-gradient(90deg, var(--color-line) 1px, transparent 1px) 0 0 / 22px 22px,
+        #f8fbff;
     border-bottom: 1px solid var(--color-line);
 }
 
@@ -51,12 +59,17 @@
     max-width: 100%;
     max-height: 100%;
     object-fit: contain;
+    transition: transform 0.4s;
+}
+
+.card:hover .card__plan img {
+    transform: scale(1.07);
 }
 
 .card__body {
     display: flex;
-    flex-direction: column;
     flex: 1;
+    flex-direction: column;
     padding: 24px;
 }
 
@@ -83,15 +96,198 @@
 }
 
 .card__params b {
+    font-family: var(--font-mono);
+    font-size: 14px;
     color: var(--color-dark);
 }
 
 .card__price {
     margin-top: auto;
-    margin-bottom: 16px;
     font-size: 20px;
-    font-weight: 700;
+    font-weight: 800;
+    letter-spacing: -0.02em;
     color: var(--color-primary);
+}
+
+.card__sqm {
+    margin-bottom: 16px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--color-muted);
+}
+
+.compare__wrap {
+    margin-top: 40px;
+    overflow-x: auto;
+    background: #fff;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+.compare {
+    width: 100%;
+    min-width: 640px;
+    border-collapse: collapse;
+    text-align: center;
+}
+
+.compare th,
+.compare td {
+    padding: 18px 20px;
+    border-bottom: 1px solid var(--color-line);
+}
+
+.compare thead th {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #fff;
+    background: var(--color-dark);
+}
+
+.compare tbody th {
+    text-align: left;
+    font-weight: 600;
+    color: var(--color-muted);
+}
+
+.compare td {
+    font-family: var(--font-mono);
+    font-weight: 700;
+    color: var(--color-dark);
+}
+
+.compare tbody tr:last-child th,
+.compare tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.compare tbody tr:hover {
+    background: var(--color-bg-alt);
+}
+
+.compare .is-hit {
+    background: rgba(255, 122, 26, 0.09);
+}
+
+.compare thead .is-hit {
+    color: var(--color-ink);
+    background: var(--color-accent);
+}
+
+.pay {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+    margin: 44px 0;
+}
+
+.pay-card {
+    padding: 32px 30px;
+    background: var(--color-bg-alt);
+    border: 1px solid transparent;
+    border-radius: var(--radius);
+    transition: transform 0.3s, background 0.3s, border-color 0.3s, box-shadow 0.3s;
+}
+
+.pay-card:hover {
+    transform: translateY(-6px);
+    background: #fff;
+    border-color: rgba(35, 88, 184, 0.35);
+    box-shadow: var(--shadow-hover);
+}
+
+.pay-card__num {
+    display: block;
+    margin-bottom: 18px;
+    font-family: var(--font-mono);
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--color-accent);
+}
+
+.pay-card h3 {
+    margin-bottom: 8px;
+    font-size: 22px;
+    color: var(--color-dark);
+}
+
+.pay-card p {
+    color: var(--color-muted);
+}
+
+.calc {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 56px;
+    padding: 48px;
+    overflow: hidden;
+    color: #fff;
+    background: linear-gradient(160deg, var(--color-dark-2), var(--color-ink));
+    border-radius: 24px;
+    box-shadow: var(--shadow-hover);
+}
+
+.calc::before {
+    content: "";
+    position: absolute;
+    top: -120px;
+    right: -100px;
+    width: 340px;
+    height: 340px;
+    background: radial-gradient(circle, rgba(77, 163, 255, 0.28), transparent 70%);
+}
+
+.calc__head,
+.calc__list {
+    position: relative;
+}
+
+.calc__head h3 {
+    margin-bottom: 18px;
+    font-size: 28px;
+    letter-spacing: -0.02em;
+    color: #fff;
+}
+
+.calc__formula {
+    display: inline-block;
+    padding: 12px 16px;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--color-accent-2);
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px dashed rgba(255, 176, 74, 0.5);
+    border-radius: 12px;
+}
+
+.calc__list li {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 16px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    color: rgba(255, 255, 255, 0.75);
+}
+
+.calc__list b {
+    font-family: var(--font-mono);
+    color: #fff;
+}
+
+.calc__list .calc__total {
+    border-bottom: 0;
+    color: #fff;
+}
+
+.calc__total b {
+    font-size: 26px;
+    color: var(--color-accent-2);
 }
 
 @media (max-width: 1024px) {
@@ -100,8 +296,24 @@
     }
 }
 
+@media (max-width: 860px) {
+    .pay {
+        grid-template-columns: 1fr;
+    }
+
+    .calc {
+        grid-template-columns: 1fr;
+        gap: 28px;
+        padding: 34px 26px;
+    }
+}
+
 @media (max-width: 560px) {
     .cards {
         grid-template-columns: 1fr;
+    }
+
+    .calc__total b {
+        font-size: 21px;
     }
 }
